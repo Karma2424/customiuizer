@@ -80,12 +80,8 @@ public class AboutFragment extends SubFragment {
 		View view = getView();
 		if (view != null) try {
 			TextView version = view.findViewById(R.id.about_version);
-			String versionName = BuildConfig.VERSION_NAME;
-			if (BuildConfig.BUILD_TYPE.equals("develop")) {
-				SimpleDateFormat formatter = new SimpleDateFormat("yy.MM.dd", Locale.getDefault());
-				Date buildDate = new Date(BuildConfig.BUILD_TIME);
-				versionName = formatter.format(buildDate) + "-test";
-			}
+			String versionName = getValidContext().getPackageManager()
+					.getPackageInfo(getValidContext().getPackageName(), 0).versionName;
 			version.setText(String.format(getResources().getString(R.string.about_version), versionName));
 		} catch (Throwable e) {
 			//Shouldn't happen...
