@@ -9,10 +9,6 @@ import android.widget.TextView;
 
 import androidx.preference.Preference;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-
 import name.monwf.customiuizer.utils.Helpers;
 
 public class AboutFragment extends SubFragment {
